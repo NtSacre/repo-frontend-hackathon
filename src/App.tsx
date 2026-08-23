@@ -4,12 +4,16 @@ import ProtectedRoute from './Context/RouteProtection';
 import AdminUI from './UI/Ecrans/AdminUI';
 import AuthUI from './UI/Ecrans/AuthUI';
 import { MairieUI } from './UI/pages/mairie/MairieUI';
+import CitoyentUI from './UI/Ecrans/CitoyentUI';
 
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/" element={<CitoyentUI />} />
+          <Route path="/citoyen" element={<CitoyentUI />} />
+          <Route path="/ndey-ndox" element={<CitoyentUI />} />
           <Route path="/Authentification" element={<AuthUI />} />
           <Route path="/mairie" element={<MairieUI />} />
 
@@ -22,10 +26,9 @@ export default function App() {
             }
           />
 
-
           <Route
             path="*"
-            element={<Navigate to="/Authentification" replace />}
+            element={<Navigate to="/citoyen" replace />}
           />
         </Routes>
       </AuthProvider>
